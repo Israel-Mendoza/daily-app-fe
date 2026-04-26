@@ -18,7 +18,7 @@ public record DailyMeshDto(
 public record TaskSummaryDto(
     int Id,
     string Title,
-    string Status,
+    DailyTaskStatus Status,
     IReadOnlyCollection<SubTaskSummaryDto> SubTasks,
     IReadOnlyCollection<BlockerResponse> Blockers,
     IReadOnlyCollection<NoteResponse> Notes);
@@ -78,21 +78,24 @@ public record SubTaskSummaryDto(
 ## 4. Implementation Roadmap
 
 ### Phase 1: Backend Reporting Foundation
-- [ ] Implement `DailyMeshDto` and the logic to gather data by date.
-- [ ] Create `ReportsController` with the `/generate-report` endpoint.
-- [ ] Add `updated_at` filtering logic to the `TaskService`.
+- [x] Implement `DailyMeshDto` and the logic to gather data by date.
+- [x] Create `ReportsController` with the `/reports/generate-daily` endpoint.
+- [x] Add date filtering logic to the `ReportService`.
+- [x] Implement unit and integration tests for report generation.
 
 ### Phase 2: Frontend MVP
 - [ ] Initialize frontend project (React + Vite + Tailwind).
 - [ ] Implement Task CRUD and Status management UI.
 - [ ] Add Blocker and Note management within the task context.
+- [ ] Implement Dashboard with "Report Generation" quick-access.
 
 ### Phase 3: AI Integration & Polish
-- [ ] Integrate AI service for report text generation.
+- [ ] Integrate AI service (OpenAI/Azure) for report text generation.
 - [ ] Add "Review & Edit" flow for the generated report in the UI.
 - [ ] Implement user settings for AI prompt customization.
+- [ ] Persistent storage for generated historical reports.
 
 ## 5. Summary of Next Steps
-1. **Define the Report Service:** Backend needs to be able to "look back" at a specific day's changes.
-2. **Frontend UI Mockups:** Start with a simple board or list view of tasks.
+1. **Frontend Project Setup:** Choose a stack and initialize the UI.
+2. **Dashboard UI:** Start building the interface to interact with existing Task/Report endpoints.
 3. **AI Prompt Engineering:** Define the prompt that converts `DailyMeshDto` into a professional stand-up report.
